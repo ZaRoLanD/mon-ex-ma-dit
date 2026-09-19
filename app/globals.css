@@ -352,6 +352,7 @@
   .modal{
     background: var(--paper);
     color: var(--ink);
+    color-scheme: light;
     border: 2px solid var(--ink);
     border-radius: var(--radius);
     width: 100%;
@@ -369,14 +370,20 @@
   .modal textarea, .modal input, .modal select{
     width:100%;
     font-family:'Space Mono', monospace;
-    font-size:14px;
+    font-size:16px;
     padding: 10px;
     border: 2px solid var(--ink);
     border-radius: 2px;
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--pink);
     margin-bottom: 10px;
     resize: vertical;
+  }
+  .modal textarea::placeholder, .modal input::placeholder{
+    color: var(--ink-soft);
+    opacity:1;
   }
   .modal textarea{ min-height: 90px; }
   .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:6px; }
