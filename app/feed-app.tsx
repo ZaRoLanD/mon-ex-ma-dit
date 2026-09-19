@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { CATEGORIES, CategoryId, REACTION_EMOJIS } from '@/lib/categories';
 import type { ConfessionView } from '@/lib/confessions';
 
@@ -172,7 +173,10 @@ export default function FeedApp() {
     </div></div>
     <header className="masthead">
       <button type="button" className="theme-toggle" title="Changer d’ambiance" aria-label="Changer l’ambiance jour/nuit" onClick={() => { const next = theme === 'dark' ? 'light' : 'dark'; setTheme(next); localStorage.setItem('memd-theme', next); document.documentElement.dataset.theme = next; }}>{theme === 'dark' ? '☀️' : '🌙'}</button>
-      <h1 className="brand">MON EX<br />M&apos;A DIT</h1>
+      <h1 className="brand">
+        <span className="sr-only">Mon Ex M&apos;a Dit — confessions anonymes</span>
+        <Image src="/logo-mon-ex-ma-dit.png" alt="" width={2720} height={1600} priority sizes="(max-width: 480px) 165vw, 630px" />
+      </h1>
       <p className="tagline">Regrets, aveux, honte et coups durs. Anonyme, gratuit, sans pitié.</p>
     </header>
     <nav className="cat-tabs" aria-label="Catégories">{CATEGORIES.map(cat => <button key={cat.id} type="button" className={`cat-tab ${category === cat.id ? 'active' : ''}`} aria-current={category === cat.id ? 'page' : undefined} onClick={() => setCategory(cat.id)}>{cat.emoji} {cat.label}</button>)}</nav>
