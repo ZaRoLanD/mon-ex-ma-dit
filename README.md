@@ -1,0 +1,34 @@
+# Mon Ex M'a Dit
+
+Application de confessions anonymes construite à partir du prototype HTML/CSS/JS fourni. Le fil, la publication, les réactions et la confession du jour utilisent PostgreSQL via Prisma. Le compteur `reposts` est prévu dans le schéma, mais le partage v1 utilise le lien natif ou le presse-papiers sans incrémenter ce compteur.
+
+## Démarrer
+
+Node.js 20.9 ou plus récent et une base PostgreSQL sont nécessaires.
+
+1. Créer une base gratuite sur [Neon](https://neon.com/) et copier `.env.example` vers `.env`.
+2. Renseigner `DATABASE_URL` avec l'URL PostgreSQL **pooled** et `DIRECT_URL` avec l'URL **directe** de la même base. Garder ces valeurs secrètes.
+3. Installer les dépendances : `npm install`.
+4. Appliquer le schéma : `npm run db:migrate`.
+5. Démarrer : `npm run dev`, puis ouvrir `http://localhost:3000`.
+
+La base démarre vide. La première confession peut être créée depuis l'interface.
+
+## Déployer gratuitement sur Vercel
+
+1. Pousser ce dossier dans un dépôt Git personnel puis l'importer dans un projet Vercel **Hobby**.
+2. Ajouter `DATABASE_URL` et `DIRECT_URL` dans les variables d'environnement du projet, pour Production et Preview si nécessaire.
+3. Appliquer une fois la migration à la base de production avec `npm run db:migrate` depuis un terminal où ces variables pointent vers la base Neon. Refaire cette commande avant chaque déploiement qui modifie le schéma.
+4. Déployer. La commande `npm run build` génère Prisma Client puis compile Next.js.
+
+Le plan gratuit convient à un petit projet personnel dans ses limites d'usage. Au-delà, l'hébergeur peut suspendre les requêtes jusqu'au renouvellement des quotas. Aucun paiement n'est nécessaire pour cette configuration de départ.
+
+## Comportement
+
+- Six catégories en base (`EXMADIT`, `AVOUE`, `ARGENT`, `CONSEIL`, `HONTE`, `BUREAU`) et « Tout » comme filtre d'interface.
+- Texte non vide de 240 caractères maximum, pseudo optionnel de 24 caractères maximum. Un pseudo absent reste `null` en base et apparaît comme `@anonyme`.
+- Quatre emojis autorisés par catégorie. Le cookie anonyme garde une empreinte de visiteur afin de bloquer plusieurs clics sur le même emoji et la même confession, y compris via la contrainte unique PostgreSQL. Effacer le cookie permet de contourner cette protection légère.
+- « Confession du jour » : confession publiée dans les dernières 24 heures avec le plus de réactions, départagée par date de publication. Le fil reste chronologique, avec 20 confessions par page.
+- Les liens de partage ouvrent la confession concernée, même si elle est sortie de la première page du fil.
+
+Il n'y a pas de modération ni de limitation robuste du débit dans cette v1. Une publication ouverte au public nécessitera ces protections si l'audience augmente.

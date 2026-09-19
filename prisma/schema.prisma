@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+}
+
+enum Category {
+  EXMADIT
+  AVOUE
+  ARGENT
+  CONSEIL
+  HONTE
+  BUREAU
+}
+
+model Confession {
+  id        String     @id @default(cuid())
+  text      String     @db.VarChar(240)
+  handle    String?    @db.VarChar(24)
+  category  Category
+  createdAt DateTime   @default(now())
+  reactions Reaction[]
+  reposts   Int        @default(0)
+
+  @@index([category, createdAt])
+  @@index([createdAt])
+}
+
+model Reaction {
+  id           String     @id @default(cuid())
+  emoji        String     @db.VarChar(8)
+  confessionId String
+  confession   Confession @relation(fields: [confessionId], references: [id], onDelete: Cascade)
+  fingerprint  String     @db.VarChar(64)
+  createdAt    DateTime   @default(now())
+
+  @@unique([confessionId, fingerprint, emoji])
+  @@index([confessionId])
+}
