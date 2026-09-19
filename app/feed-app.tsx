@@ -147,7 +147,9 @@ export default function FeedApp() {
       setNotice('Ta confession est publiée !');
     } catch (err) {
       console.error('publish error', err);
-      setFormError(err instanceof Error ? err.message : 'Publication impossible.');
+      const msg = err instanceof Error ? err.message : 'Publication impossible.';
+      setFormError(msg);
+      setNotice(msg);
     } finally { setPublishing(false); }
   }
   async function loadMore() {
