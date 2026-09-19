@@ -6,10 +6,10 @@ Application de confessions anonymes construite à partir du prototype HTML/CSS/J
 
 Node.js 20.9 ou plus récent et une base PostgreSQL sont nécessaires.
 
-1. Créer une base gratuite sur [Neon](https://neon.com/) et copier `.env.example` vers `.env`.
-2. Renseigner `DATABASE_URL` avec l'URL PostgreSQL **pooled** et `DIRECT_URL` avec l'URL **directe** de la même base. Garder ces valeurs secrètes.
+1. Créer une base gratuite sur [Neon](https://neon.com/) et lier le dossier avec `neon link`. Le projet actuel est lié à `cold-art-42344859`, branche `production`.
+2. `neon link` fournit `DATABASE_URL` (connexion **pooled**) et `DATABASE_URL_UNPOOLED` (connexion **directe**) dans `.env.local`. Garder ces valeurs secrètes. Pour une autre base, copier `.env.example` vers `.env` et renseigner ces deux variables.
 3. Installer les dépendances : `npm install`.
-4. Appliquer le schéma : `npm run db:migrate`.
+4. Appliquer le schéma : `npm run db:migrate:neon` pour le dossier lié à Neon, ou `npm run db:migrate` si les variables sont déjà chargées.
 5. Démarrer : `npm run dev`, puis ouvrir `http://localhost:3000`.
 
 La base démarre vide. La première confession peut être créée depuis l'interface.
@@ -17,9 +17,9 @@ La base démarre vide. La première confession peut être créée depuis l'inter
 ## Déployer gratuitement sur Vercel
 
 1. Pousser ce dossier dans un dépôt Git personnel puis l'importer dans un projet Vercel **Hobby**.
-2. Ajouter `DATABASE_URL` et `DIRECT_URL` dans les variables d'environnement du projet, pour Production et Preview si nécessaire.
+2. Ajouter `DATABASE_URL` et `DATABASE_URL_UNPOOLED` dans les variables d'environnement du projet, pour Production et Preview si nécessaire.
    La base Neon est en AWS `us-east-2` (Ohio) ; `vercel.json` place les fonctions Vercel en `cle1` (Cleveland), dans cette même région AWS.
-3. Appliquer une fois la migration à la base de production avec `npm run db:migrate` depuis un terminal où ces variables pointent vers la base Neon. Refaire cette commande avant chaque déploiement qui modifie le schéma.
+3. Appliquer une fois la migration à la base de production avec `npm run db:migrate:neon` depuis le dossier lié à Neon (ou `npm run db:migrate` si les deux variables sont déjà chargées). Refaire cette commande avant chaque déploiement qui modifie le schéma.
 4. Déployer. La commande `npm run build` génère Prisma Client puis compile Next.js.
 
 Le plan gratuit convient à un petit projet personnel dans ses limites d'usage. Au-delà, l'hébergeur peut suspendre les requêtes jusqu'au renouvellement des quotas. Aucun paiement n'est nécessaire pour cette configuration de départ.
