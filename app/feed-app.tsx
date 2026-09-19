@@ -204,6 +204,6 @@ export default function FeedApp() {
       </form>
     </div>}
     {notice && <div className="toast" role="status" onClick={() => setNotice('')}>{notice}</div>}
-    <footer>© Mon Ex M&apos;a Dit — un espace pour rire de ses cicatrices.</footer>
+    <footer>© Mon Ex M&apos;a Dit By Z@Ro — un espace pour rire de ses cicatrices.</footer>
   </>;
 }
