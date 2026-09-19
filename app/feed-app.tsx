@@ -129,11 +129,15 @@ export default function FeedApp() {
     } catch (err) { if ((err as Error).name !== 'AbortError') setNotice('Partage impossible.'); }
   }
   async function publish(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmed = text.trim();
-    if (!trimmed || trimmed.length > 240 || publishing) return;
-    setPublishing(true); setFormError('');
     try {
+      console.debug('publish handler invoked');
+      event.preventDefault();
+      const trimmed = text.trim();
+      if (!trimmed || trimmed.length > 240 || publishing) {
+        console.debug('publish aborted: invalid input or already publishing', { trimmedLength: trimmed.length, publishing });
+        return;
+      }
+      setPublishing(true); setFormError('');
       const response = await fetch('/api/confessions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: trimmed, category: publishCategory, handle }) });
       const data = await response.json() as { item?: ConfessionView; error?: string };
       if (!response.ok || !data.item) throw new Error(data.error || 'Publication impossible.');
@@ -141,8 +145,10 @@ export default function FeedApp() {
       else setCategory('toutes');
       setText(''); setHandle(''); setPublishCategory('exmadit'); setModalOpen(false);
       setNotice('Ta confession est publiée !');
-    } catch (err) { setFormError(err instanceof Error ? err.message : 'Publication impossible.'); }
-    finally { setPublishing(false); }
+    } catch (err) {
+      console.error('publish error', err);
+      setFormError(err instanceof Error ? err.message : 'Publication impossible.');
+    } finally { setPublishing(false); }
   }
   async function loadMore() {
     if (!cursor || loadingMore) return;

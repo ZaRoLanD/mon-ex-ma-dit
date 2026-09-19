@@ -8,5 +8,23 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="fr"><body>{children}</body></html>;
+  const setThemeScript = `(() => {
+    try {
+      const t = localStorage.getItem('memd-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) { /* ignore */ }
+  })();`;
+
+  return (
+    <html lang="fr">
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: setThemeScript }} />
+        {children}
+      </body>
+    </html>
+  );
 }
